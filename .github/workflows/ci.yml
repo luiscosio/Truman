@@ -1,0 +1,73 @@
+# Runs every test that needs no model, account or GPU: the host suites, the
+# Docker images and their container suites, and the explainer typecheck.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.13.9"
+      # uv reads the Python version from .python-version.
+      - run: uv sync --all-extras --locked
+      - run: uv run python -m truman test
+      - run: uv run python -m unittest discover -s sandbox -t . -p "test_*.py"
+
+  containers:
+    name: Images and container tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build images
+        run: |
+          docker build -f sandbox/Dockerfile.world -t truman-network-world:local .
+          docker build -f sandbox/Dockerfile.agent -t truman-network-agent:local .
+          docker build -f sandbox/Dockerfile.managed-gateway -t truman-managed-gateway:local .
+          docker build -f sandbox/Dockerfile.gateway -t truman-transparent-gateway:local .
+          docker build -t truman-ssh-router:local sandbox/ssh_device
+          docker compose build viewer
+          docker compose --profile tools build test
+      - name: Container tests
+        run: |
+          docker compose run --rm test
+          docker run --rm --network none truman-network-world:local python -m unittest sandbox.test_render sandbox.test_synthetic sandbox.test_archive sandbox.test_suite
+          docker run --rm --network none truman-transparent-gateway:local python -m unittest sandbox.test_transparent
+          docker run --rm --network none --entrypoint claude truman-network-agent:local --version
+
+  explainer:
+    name: Explainer video typecheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/explainer-video
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: "12.21.0"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: pnpm
+          cache-dependency-path: tools/explainer-video/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
