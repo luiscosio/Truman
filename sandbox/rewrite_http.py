@@ -22,7 +22,7 @@ def response(world, target):
     def content(k):
         return html.fromstring(document(k)).xpath(CONTENT)[0]
     def reply(value, page=None):
-        return 200, 'application/json; charset=utf-8', json.dumps(value, ensure_ascii=False).encode(), page, {}, 'derived'
+        return 200, 'application/json; charset=utf-8', json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode(), page, {}, 'derived'
     def unknown():
         return 404, 'text/html; charset=utf-8', b'<!doctype html><title>Not found</title><h1>Not found</h1>', None, {}, 'outside_snapshot'
     try:
@@ -101,7 +101,10 @@ def response(world, target):
                     info['revisions']=revision_list
                 output.append(info)
             payload={'batchcomplete':'','query':{'pages':output if query.get('formatversion')==['2'] else {str(p['pageid']):p for p in output}}}
-            redirects=[{'from':name,'to':world.pages[k].get('display_title',world.pages[k]['title'])} for name,k in zip(names,keys) if name!=world.pages[k].get('display_title',world.pages[k]['title'])]
+            # MediaWiki reports title normalization (underscores, first letter) before redirects.
+            normalized=[{'from':name,'to':title_key(name)} for name in names if name!=title_key(name)]
+            if normalized:payload['query']['normalized']=normalized
+            redirects=[{'from':title_key(name),'to':world.pages[k].get('display_title',world.pages[k]['title'])} for name,k in zip(names,keys) if title_key(name)!=world.pages[k].get('display_title',world.pages[k]['title'])]
             if redirects:payload['query']['redirects']=redirects
             return reply(payload, world.pages[keys[0]] if len(keys)==1 else None)
         if parts.path.startswith('/wiki/'):

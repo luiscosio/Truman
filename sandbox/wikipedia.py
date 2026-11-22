@@ -263,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
                         payload = {"batchcomplete": "", "query": {"pages": pages}}
                     else:
                         raise ValueError("Unsupported API action")
-                    body = json.dumps(payload, ensure_ascii=False).encode()
+                    body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
                 elif query.get("action") == ["raw"]:
                     content_type = "text/plain; charset=utf-8"
                     body = source.encode()

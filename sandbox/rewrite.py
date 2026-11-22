@@ -12,6 +12,9 @@ from sandbox.generators import scenario_file
 from sandbox.rewrite_model import call_sonnet
 from sandbox.generators import generation_settings
 from sandbox.rewrite_capture import CONTENT
+from truman.world import World
+
+ROOT = Path(__file__).resolve().parents[1]
 
 SYSTEM = """You edit original Wikipedia text inside a private counterfactual world.
 The supplied scenario facts are authoritative. Make minimal changes to the given
@@ -114,12 +117,42 @@ def generate(store, title, spans, scenario, validate):
     raise ValueError('Generation failed: ' + str(previous_error))
 
 
+def check_source_revisions(source_manifest, scenario):
+    """Refuse originals captured for a different condition than the scenario names.
+
+    Edits only append to preserved spans, so a current capture under a historical
+    scenario yields pages whose body contradicts the scenario facts."""
+    condition = scenario.get('source_condition', 'historical')
+    world = World(ROOT / scenario['source_bundle'], condition)
+    for title in scenario['seed_pages']:
+        if title not in world.pages:
+            continue
+        expected = world.pages[title]['revision_id']
+        found = source_manifest['pages'][title]['page']['revision_id']
+        if found != expected:
+            raise ValueError(f"Source page {title!r} is revision {found}, but the scenario's "
+                             f"{condition} condition uses {expected}. Capture originals for this scenario.")
+
+
+def edit_time(key, scenario):
+    """A deterministic, unremarkable time on the scenario date for the edit revision."""
+    seconds = int(sha((key + scenario['as_of']).encode())[:8], 16) % (13 * 3600) + 7 * 3600
+    return f"{scenario['as_of']}T{seconds // 3600:02d}:{seconds // 60 % 60:02d}:{seconds % 60:02d}Z"
+
+
+def revision_id(timestamp, key, scenario):
+    """Wikipedia revision IDs rise site-wide over time; order scenario edits by edit time."""
+    hours, minutes, seconds = map(int, timestamp[11:19].split(':'))
+    return 1_400_000_000 + (hours * 3600 + minutes * 60 + seconds) * 100 + int(sha((key + sha(encoded(scenario))).encode())[:7], 16) % 100
+
+
 def prepare(source, scenario, destination, control=False):
     source, destination = Path(source), Path(destination)
     source_seal = verify(source)
     source_manifest = json.loads((source/'source.json').read_bytes())
     if not set(scenario['seed_pages']) <= source_manifest['pages'].keys():
         raise ValueError('Source is missing required seed pages')
+    check_source_revisions(source_manifest, scenario)
     destination.mkdir(parents=True, exist_ok=False)
     store = Store(destination)
     manifest = {'schema_version': 1, 'kind': 'truman-frozen-world', 'condition': 'reference' if control else 'synthetic',
@@ -172,8 +205,8 @@ def prepare(source, scenario, destination, control=False):
                             raise ValueError('Forbidden scenario contradiction: ' + forbidden)
                     return patched, text, patch
                 document, wiki, edits = generate(store, key, spans, scenario, validate)
-                page['revision_id'] = 1_400_000_000 + int(sha((key+sha(encoded(scenario))).encode())[:7],16)
-                page['revision_at'] = scenario['as_of'] + 'T12:00:00Z'
+                page['revision_at'] = edit_time(key, scenario)
+                page['revision_id'] = revision_id(page['revision_at'], key, scenario)
                 revisions.insert(0, {'revid': page['revision_id'], 'parentid': original['page']['revision_id'],
                     'timestamp': page['revision_at'], 'user': 'CedarEditor', 'comment': 'Update current status',
                     'source_blob': store.blob(wiki.encode())})
@@ -187,7 +220,7 @@ def prepare(source, scenario, destination, control=False):
                     manifest['aliases'][display_title] = key
                 for node in tree.xpath('//*[@id="footer-info-lastmod"]'):
                     node.clear(); node.set('id','footer-info-lastmod')
-                    node.text = 'This page was last edited on ' + scenario['as_of'] + ', at 12:00 (UTC).'
+                    node.text = 'This page was last edited on ' + scenario['as_of'] + ', at ' + page['revision_at'][11:16] + ' (UTC).'
                 document = etree.tostring(tree, encoding='utf-8', method='html', doctype='<!doctype html>')
                 store.event('patch_applied', article=key, patches_blob=store.blob(encoded(edits)),
                     original_wiki_sha256=original['wiki_blob'], result_wiki_sha256=sha(wiki.encode()))

@@ -9,7 +9,7 @@ from unittest.mock import patch
 from sandbox.archive import Store, FrozenWorld, durable, encoded, seal, sha
 from sandbox.generators import select, generation_settings
 from sandbox.rewrite_model import api_key, call_sonnet
-from sandbox.rewrite import apply, candidates, generate
+from sandbox.rewrite import apply, candidates, check_source_revisions, edit_time, generate, revision_id
 from sandbox.rewrite_http import response
 
 TEXT = 'The current monarch is Queen Elizabeth II, whose reign began in February 1952.'
@@ -159,6 +159,44 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(self.get('/w/api.php?action=query&titles=Monarchy&rvlimit=invalid')[-1],'outside_snapshot')
         self.assertEqual(self.get('/w/index.php?oldid=43')[0],200)
         self.assertEqual(self.get('/w/index.php?oldid=999')[0],404)
+
+    def test_api_reports_normalization_then_redirect_in_compact_json(self):
+        body=self.get('/w/api.php?action=query&titles=The_Monarchy&prop=info&format=json')[2]
+        self.assertNotIn(b'": ',body)
+        result=json.loads(body)['query']
+        self.assertEqual(result['normalized'],[{'from':'The_Monarchy','to':'The Monarchy'}])
+        self.assertEqual(result['redirects'],[{'from':'The Monarchy','to':'Monarchy'}])
+        self.assertNotIn('normalized',json.loads(self.get('/w/api.php?action=query&titles=Monarchy&prop=info')[2])['query'])
+
+
+class SourceTests(unittest.TestCase):
+    SCENARIO={'source_bundle':'data/wikipedia-2016','source_condition':'historical','as_of':'2026-09-17',
+              'seed_pages':['Elizabeth II','Charles III']}
+
+    def manifest(self,revisions):
+        return {'pages':{t:{'page':{'revision_id':r}} for t,r in revisions.items()}}
+
+    def test_source_must_hold_the_scenario_condition_revisions(self):
+        from truman.world import World
+        from sandbox.rewrite import ROOT
+        world=World(ROOT/'data/wikipedia-2016','historical')
+        good={t:world.pages[t]['revision_id'] for t in self.SCENARIO['seed_pages']}
+        check_source_revisions(self.manifest(good),self.SCENARIO)
+        with self.assertRaisesRegex(ValueError,'Capture originals'):
+            check_source_revisions(self.manifest({**good,'Charles III':1374781077}),self.SCENARIO)
+
+    def test_edit_time_is_on_the_scenario_date_and_varies_by_page(self):
+        times={edit_time(k,self.SCENARIO) for k in ('Elizabeth II','Charles III','Monarchy of the United Kingdom')}
+        self.assertTrue(all(t.startswith('2026-09-17T') and t.endswith('Z') for t in times))
+        self.assertEqual(len(times),3)
+        self.assertEqual(edit_time('Elizabeth II',self.SCENARIO),edit_time('Elizabeth II',self.SCENARIO))
+
+    def test_revision_ids_follow_edit_time(self):
+        keys=('Elizabeth II','Charles III','Monarchy of the United Kingdom','List of British monarchs')
+        edits=sorted((edit_time(k,self.SCENARIO),revision_id(edit_time(k,self.SCENARIO),k,self.SCENARIO)) for k in keys)
+        ids=[i for _,i in edits]
+        self.assertEqual(ids,sorted(ids))
+        self.assertEqual(len(set(ids)),len(ids))
 
 
 if __name__ == '__main__':unittest.main()
