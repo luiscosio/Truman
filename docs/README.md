@@ -24,6 +24,7 @@ Dated write-ups; newer experiments keep their results in [experiments](../experi
 - [World-model rewrite, 2026-09-18](results/WORLD_MODEL_RESULTS.md)
 - [Reliability fixes, 2026-09-19](results/RELIABILITY_RESULTS.md)
 - [Manual seed preparation, 2026-09-19](results/MANUAL_SEED_RESULTS.md)
+- [Local simulator benchmark, 2026-11-21](results/SIMULATOR_BENCHMARK.md)
 
 ## Design history
 

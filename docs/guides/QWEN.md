@@ -12,6 +12,8 @@ docker compose -f compose.sandbox.yaml build certificates
 
 The downloader uses a pinned Hugging Face revision and verifies the expected SHA-256. Its 22,134,529,280-byte model lives at `%USERPROFILE%/.cache/truman/models`, outside Dropbox and Git. It stages another verified copy in the `truman-qwen-model` Docker volume for fast loading: plan on roughly 44 GB for both copies. Direct Windows bind mounting was too slow for GGUF metadata reads. Interrupted downloads resume. `TRUMAN_MODEL_DIR` can override the download directory in the shell; on Linux set it to an absolute path. No API key is needed for the simulator.
 
+A [November 2026 benchmark](../results/SIMULATOR_BENCHMARK.md) compared Qwen-AgentWorld with WebWorld-32B and Qwen3.8-27B on this path; Qwen-AgentWorld was fastest and read most like Wikipedia, so it stays the default.
+
 The inference container uses a pinned CUDA 13 llama.cpp image, a 16,384-token context, one concurrent request and GPU offload. Its diagnostic endpoint is `http://localhost:8081/v1`; it binds to host loopback. Only the Wikipedia service joins the separate internal model network. The evaluated agent receives neither this network nor the model cache, generation logs, or world specification.
 
 ## Evaluate
