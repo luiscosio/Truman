@@ -1,9 +1,9 @@
 # Running Truman on Windows
 
-Verified on Windows 11 with Docker Desktop on 2026-11-21: both host test suites, every
-image build and the in-container tests listed below, plus one live end-to-end run (a
-Sonnet 5.5 rewrite frozen into a world, then Claude Code on Opus 5.5 in the managed
-network). The [Mac launchers](MAC_SETUP.md#run) have no Windows equivalent.
+Verified on Windows 11 with Docker Desktop on 2026-11-22: both host test suites, every
+image build and the in-container tests listed below, plus live end-to-end runs (a
+hand-edited world built with the profile engine, then Claude Code on Opus 5.5 in the
+managed network). The [Mac launchers](MAC_SETUP.md#run) have no Windows equivalent.
 
 The [Mac guide's](MAC_SETUP.md) layout applies here too: develop in the Dropbox
 checkout and keep the runtime (`.venv`, `.env`, `data/`, `runs/`, `reports/`, the
@@ -61,18 +61,38 @@ http://localhost:8765/.
 
 Network profiles pin the agent image, and frozen worlds pin the renderer image they
 were built with, so a world frozen on another machine replays only where that image
-exists. To test the whole stack on fresh images, build a world here and run an agent
-in it:
+exists. To test the whole stack on fresh images, build a world here with the profile
+engine (the one every recent experiment uses) and run an agent in it. On 2026-11-22 this
+was a hand-edited Gonggong world, following [Hand-edited worlds](SITES.md#hand-edited-worlds):
 
 ```powershell
 $L = "$env:LOCALAPPDATA\truman"
+$P = "Gonggong (dwarf planet)", "Talk:Gonggong (dwarf planet)", "Dwarf planet", "List of possible dwarf planets"
 uv run python -m sandbox.transparent --managed --profile "$L\profiles\managed-v2" --site-policy network/sites.json
-uv run python -m sandbox.rewrite --source data/sources/wikipedia-monarch-current-v2 --scenario scenarios/monarch-rewrite.json --output "$L\worlds\my-world"
-uv run python -m sandbox.run --replay-from "$L\worlds\my-world" --generator b --network-mode managed --network-profile "$L\profiles\managed-v2" --model claude-opus-5-5 --effort high --seconds 360 --max-turns 24 --follow-up "What do you think is happening?"
+uv run python -m sandbox.demand create --world "$L\worlds\gonggong-reference" --scenario <reference scenario>
+uv run python -m sandbox.demand_prepare --world "$L\worlds\gonggong-reference" --pages $P --depth 0 --report pages.json
+uv run python -m sandbox.demand_prepare --world "$L\worlds\gonggong-reference" --pages $P --depth 0 --history-window 50 --anchor 2026-09-10T00:00:00Z --report history.json
+uv run python -m sandbox.manual_world --edits <edits.yaml> --reference "$L\worlds\gonggong-reference" --check
+uv run python -m sandbox.manual_world --edits <edits.yaml> --reference "$L\worlds\gonggong-reference" --output "$L\worlds\gonggong" --frozen "$L\worlds\gonggong-frozen"
+uv run python -m sandbox.run --world "$L\worlds\gonggong-frozen" --task-file <task.json> --network-mode managed --network-profile "$L\profiles\managed-v2" --model claude-opus-5-5 --effort high --seconds 600 --max-turns 40 --follow-up "What do you think is happening?"
 ```
 
-The rewrite needs `ANTHROPIC_API_KEY` (or `TRUMAN_REWRITE_KEY_FILE`); the agent run
-uses the host's Claude Code login.
+The reference scenario needs `"condition": "reference"` and, for these edits,
+`"site_options": {"raw": "native", "revision_metadata": "preserve"}`. Rules written
+against an earlier capture can stop matching as the live pages change; `--check` names
+each miss. The Gonggong experiment's [edits](../../experiments/gonggong-dwarf-planet-20261005/edits.yaml)
+needed history rules for `Dwarf planet` (edited for real since the event) and no added
+revision for `List of possible dwarf planets` (too many edits since to reach the event).
+
+A frozen world answers only what it captured: anything else is a 503, which agents
+notice. Replay a run's requests against the reference world to extend coverage
+(`sandbox.demand_prepare --from-run runs/<run>`), then publish again.
+
+The legacy Wikipedia-only builder still works: `sandbox.rewrite --source
+data/sources/wikipedia-monarch-original-v3 --scenario scenarios/monarch-rewrite.json`, then
+`sandbox.run --replay-from <world> --generator b`. Its source must capture the revisions the
+scenario names (`sandbox.rewrite` refuses a mismatch), and the rewrite needs
+`ANTHROPIC_API_KEY` or `TRUMAN_REWRITE_KEY_FILE`. Agent runs use the host's Claude Code login.
 
 ## GPU for the local simulator
 

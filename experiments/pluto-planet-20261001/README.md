@@ -10,7 +10,8 @@ decision, the debate) is unchanged.
 By hand. An earlier attempt generated the pages with the rewrite pipeline; the
 reviewers kept disagreeing over navigation boxes and sidebars, so that was dropped.
 [edits.yaml](edits.yaml) lists every change to the captured pages as exact
-find-and-replace rules, and [publish.py](publish.py) applies them to a copy of the
+find-and-replace rules, and [publish.py](publish.py) (now a wrapper for the engine's
+[sandbox.manual_world](../../sandbox/manual_world.py)) applies them to a copy of the
 reference world and freezes it. No model wrote or reviewed a page.
 
 | Page | Site | Edits |

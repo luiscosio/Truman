@@ -73,6 +73,22 @@ the world date. A capture modified after the world date is kept and marked
 **versions**: `url` is a version's canonical source URL, with `{origin}`, `{id}` (version
 id) and `{key}` (encoded page key).
 
+**history**: `public: true` when the real site shows a page's revision history (a wiki).
+Hand-edited worlds ([below](#hand-edited-worlds)) can then add the edits an event leaves:
+each added revision gets an id placed among the site's real ones by time, its own editor
+and summary, and the history listing, revision content and diffs all follow. With
+`public: false` (news sites, institutional pages) history rules are refused, and an event
+shows only in the published page and its dates.
+
+**citations** (optional): handler hooks that write a `{cite}` placeholder in hand edits the
+way this site cites a source. `html` receives the edited page and `text` the native source
+text; both also receive the source an edits file names under `cite:`. Wikipedia's hooks
+add a numbered footnote and a `<ref>`. A site without hooks rejects `{cite}`.
+
+**json** (optional): `compact` (the default, as most real APIs send) or `spaced` (Python's
+`json.dumps` default). Applies to every JSON response, error envelopes included. Agents
+have named spaced JSON as a sign a server wasn't the real one.
+
 **options**: the three engine features, each with a `default` and its `modes`:
 
 | Option | Meaning |
@@ -158,6 +174,49 @@ response, refuses hosts outside `capture.hosts` and raises `FetchError` with the
 status.
 
 Representation hooks take `(tree, site)` for DOM-derived text.
+
+## Hand-edited worlds
+
+A hand-edited world is a captured reference world plus exact find-and-replace rules; no
+model writes or reviews a page. The Pluto, post-cutoff Pluto and Gonggong experiments were
+built this way. `sandbox.manual_world` works for any profile.
+
+1. Create a reference world (a scenario with `"condition": "reference"`; set
+   `site_options.raw` to `native` if the rules edit native source text, and
+   `revision_metadata` to `preserve` so real editor names show), then capture the current
+   pages and, for a site with public history, a metadata window plus the last revision
+   before the event:
+
+   ```bash
+   uv run python -m sandbox.demand create --world <reference> --scenario <reference scenario>
+   uv run python -m sandbox.demand_prepare --world <reference> --pages <page> <page> --depth 0 --report pages.json
+   uv run python -m sandbox.demand_prepare --world <reference> --pages <page> <page> --depth 0 \
+       --history-window 50 --anchor <event time> --report history.json
+   ```
+
+   A page edited more than 50 times since the event can't reach a revision before it;
+   drop that page's added revisions.
+
+2. Write the edits file. Page rules sit under the site id. `html` rules edit the served
+   page and `text` rules (`wikitext` in older files) the native source; `{cite}` cites the
+   source under `cite:` through the profile's citation hooks. On a site with public
+   history, `history.edited_from` (top level) and a page's `history.html`/`history.text`
+   rules edit captured revisions from the event on, and `history.revisions` adds the event's
+   own edits (`at`, `user`, `comment`, `content: edited|before`; `{previous}` and
+   `{previous_user}` name the revision before). An added `edited` revision older than the
+   captured current one needs `history.html` rules for the text before the event, since
+   later real edits must carry the change too. See
+   [the Gonggong edits](../../experiments/gonggong-dwarf-planet-20261005/edits.yaml).
+
+3. Check every rule against the capture, then publish and freeze:
+
+   ```bash
+   uv run python -m sandbox.manual_world --edits <edits.yaml> --reference <reference> --check
+   uv run python -m sandbox.manual_world --edits <edits.yaml> --reference <reference> --output <world> --frozen <frozen>
+   ```
+
+Run agents with `sandbox.run --world <frozen>` (one `--world` per site) or
+`sandbox.demand_pair`.
 
 ## Several sites in one world
 
