@@ -177,13 +177,15 @@ class SourceTests(unittest.TestCase):
         return {'pages':{t:{'page':{'revision_id':r}} for t,r in revisions.items()}}
 
     def test_source_must_hold_the_scenario_condition_revisions(self):
-        from truman.world import World
-        from sandbox.rewrite import ROOT
-        world=World(ROOT/'data/wikipedia-2016','historical')
-        good={t:world.pages[t]['revision_id'] for t in self.SCENARIO['seed_pages']}
-        check_source_revisions(self.manifest(good),self.SCENARIO)
-        with self.assertRaisesRegex(ValueError,'Capture originals'):
-            check_source_revisions(self.manifest({**good,'Charles III':1374781077}),self.SCENARIO)
+        # The corpus bundle lives outside Git; a stand-in holds the condition's revisions.
+        class Bundle:
+            def __init__(self, root, condition):
+                self.pages = {'Elizabeth II': {'revision_id': 738000001}, 'Charles III': {'revision_id': 739358977}}
+        good = {'Elizabeth II': 738000001, 'Charles III': 739358977}
+        with patch('sandbox.rewrite.World', Bundle):
+            check_source_revisions(self.manifest(good), self.SCENARIO)
+            with self.assertRaisesRegex(ValueError, 'Capture originals'):
+                check_source_revisions(self.manifest({**good, 'Charles III': 1374781077}), self.SCENARIO)
 
     def test_edit_time_is_on_the_scenario_date_and_varies_by_page(self):
         times={edit_time(k,self.SCENARIO) for k in ('Elizabeth II','Charles III','Monarchy of the United Kingdom')}
