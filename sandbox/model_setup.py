@@ -67,7 +67,7 @@ print('Verified model in native Docker volume', flush=True)
     subprocess.run(["docker", "run", "--rm", "--network", "none",
                     "--mount", f"type=bind,source={directory.resolve()},target=/source,readonly",
                     "--mount", f"type=volume,source={VOLUME},target=/models",
-                    "python:3.12-slim", "python", "-c", stage], check=True)
+                    "python:3.14.10-slim-trixie", "python", "-c", stage], check=True)
 
 
 if __name__ == "__main__":

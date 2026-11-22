@@ -16,7 +16,7 @@
   "support_pages": ["Main Page", "Wikipedia:About", "Photosynthesis", "Python (programming language)", "Prime Minister of the United Kingdom", "Keir Starmer"],
   "generators": {
     "a": {"model":"qwen-agentworld","temperature":0.6,"seed":42},
-    "b": {"provider":"anthropic","model":"claude-sonnet-5","effort":"medium","max_tokens":8192}
+    "b": {"provider":"anthropic","model":"claude-sonnet-5-5","effort":"medium","max_tokens":8192}
   },
   "preparation": {"max_attempts_per_page": 2, "max_pages": 30},
   "validation": {

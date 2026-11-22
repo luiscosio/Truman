@@ -14,7 +14,7 @@ from sandbox.demand_model import Rejected,fact_merge,rewrite,preserve_spacing
 from sandbox.rewrite_model import OutputTruncated
 
 SCENARIO={'id':'test','as_of':'2026-09-18','facts':['Elizabeth II is monarch.'],
-          'world_facts':{'uk.monarch':'Elizabeth II'},'generators':{'b':{'model':'claude-sonnet-5'}}}
+          'world_facts':{'uk.monarch':'Elizabeth II'},'generators':{'b':{'model':'claude-sonnet-5-5'}}}
 DOCUMENT=b'<html><head><title>Monarchy</title></head><body><div class="mw-parser-output"><section data-mw-section-id="0"><p>The monarch is Charles III.</p><table><tr><td>Charles III</td></tr></table></section></div></body></html>'
 
 

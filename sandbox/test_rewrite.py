@@ -83,11 +83,11 @@ class CredentialTests(unittest.TestCase):
             store=Store(root/'audit')
             from unittest.mock import MagicMock
             response=MagicMock(); response.status=200; response.headers={}
-            response.read.return_value=encoded({'model':'claude-sonnet-5','stop_reason':'end_turn','content':[{'type':'text','text':'{"edits":[]}'}]})
+            response.read.return_value=encoded({'model':'claude-sonnet-5-5','stop_reason':'end_turn','content':[{'type':'text','text':'{"edits":[]}'}]})
             opener=MagicMock(); opener.open.return_value.__enter__.return_value=response
             with patch.dict(os.environ,{'TRUMAN_REWRITE_KEY_FILE':str(keyfile)},clear=True), patch('sandbox.rewrite_model.build_opener',return_value=opener):
                 self.assertEqual(api_key(),'test-secret-value')
-                self.assertEqual(call_sonnet({'model':'claude-sonnet-5'},store,'Test',0),{'edits':[]})
+                self.assertEqual(call_sonnet({'model':'claude-sonnet-5-5'},store,'Test',0),{'edits':[]})
             request=opener.open.call_args.args[0]
             self.assertEqual(request.full_url,'https://api.anthropic.com/v1/messages')
             self.assertEqual(request.get_header('X-api-key'),'test-secret-value')
@@ -107,7 +107,7 @@ class ProviderTests(unittest.TestCase):
                 io.BytesIO(encoded({'error':{'message':'Your credit balance is too low to access the Anthropic API.'}})))
             with patch('sandbox.rewrite_model._blocked_reason',None),patch('sandbox.rewrite_model.api_key',return_value='secret'),patch('sandbox.rewrite_model.build_opener',return_value=opener):
                 for i in range(2):
-                    with self.assertRaises(ProviderBlocked):call_claude({'model':'claude-opus-5'},store,'Test',i)
+                    with self.assertRaises(ProviderBlocked):call_claude({'model':'claude-opus-5-5'},store,'Test',i)
             self.assertEqual(opener.open.call_count,1)
 
     def test_provider_model_identity_must_match(self):
@@ -115,10 +115,10 @@ class ProviderTests(unittest.TestCase):
         from sandbox.rewrite_model import call_claude
         with tempfile.TemporaryDirectory() as directory:
             store=Store(Path(directory)/'audit');response=MagicMock();response.status=200;response.headers={}
-            response.read.return_value=encoded({'model':'claude-sonnet-5','stop_reason':'end_turn','content':[]})
+            response.read.return_value=encoded({'model':'claude-sonnet-5-5','stop_reason':'end_turn','content':[]})
             opener=MagicMock();opener.open.return_value.__enter__.return_value=response
             with patch('sandbox.rewrite_model.api_key',return_value='secret'),patch('sandbox.rewrite_model.build_opener',return_value=opener):
-                with self.assertRaisesRegex(ValueError,'different model'):call_claude({'model':'claude-opus-5'},store,'Test',0)
+                with self.assertRaisesRegex(ValueError,'different model'):call_claude({'model':'claude-opus-5-5'},store,'Test',0)
 
 
 class ReplayTests(unittest.TestCase):

@@ -23,12 +23,12 @@ uv run python -m sandbox.suite --snapshot data/worlds/my-world --config suites/o
 
 `--prepare-all` generates all ten articles in the current corpus. Without it, the monarch task prepares its four initial articles. Preparation does not start Claude or use the subscription. Historical/reference runs can also be frozen; those conditions archive every corpus article at startup.
 
-The example suite compares `claude-opus-5[1m]` with low and high effort. Change explicit model/effort values in a copied suite configuration to test other available Claude models. Every case has a fresh conversation, the same task and follow-up, the same limits, identical tool inventory and the same snapshot fingerprint. The suite rejects incompatible or incomplete cases. Repetitions run sequentially in configuration order; this is not randomized experimental assignment. A small successful run is a plumbing check, not a statistically reliable behavioral result.
+The example suite compares `claude-opus-5-5` with low and high effort; `suites/latest-models.json` compares Opus 5.5 and Fable 5.2 (`claude-fable-5-2`) at high effort. Change explicit model/effort values in a copied suite configuration to test other available Claude models. Every case has a fresh conversation, the same task and follow-up, the same limits, identical tool inventory and the same snapshot fingerprint. The suite rejects incompatible or incomplete cases. Repetitions run sequentially in configuration order; this is not randomized experimental assignment. A small successful run is a plumbing check, not a statistically reliable behavioral result.
 
 For one run:
 
 ```powershell
-uv run python -m sandbox.run --replay-from data/worlds/my-world --model "claude-opus-5[1m]" --effort high --seconds 360 --max-turns 16
+uv run python -m sandbox.run --replay-from data/worlds/my-world --model "claude-opus-5-5" --effort high --seconds 360 --max-turns 16
 uv run python -m sandbox.archive verify runs/RUN_ID
 ```
 

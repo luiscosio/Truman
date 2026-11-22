@@ -34,7 +34,7 @@ def settings(scenario,role):
     base=settings(scenario,'reviewer') if role in ('peer_reviewer','preservation_reviewer') else generation_settings(scenario,'b')
     configured={**base,**scenario.get('models',{}).get(role,{})}
     generation_settings({'generators':{'b':configured}},'b')
-    return {'model':'claude-sonnet-5','effort':'high','max_tokens':16384,**configured}
+    return {'model':'claude-sonnet-5-5','effort':'high','max_tokens':16384,**configured}
 
 
 def ask(store,scenario,role,stage,system,data,schema):
@@ -45,7 +45,7 @@ def ask(store,scenario,role,stage,system,data,schema):
         'messages':[{'role':'user','content':json.dumps(data,ensure_ascii=False)}]}
     # Haiku 4.5 has neither adaptive thinking nor effort. Use its fast,
     # non-thinking structured-output mode; stronger roles can review its work.
-    if not config['model'].startswith('claude-haiku-'):
+    if not config['model'].startswith('claude-haiku-4'):
         payload['thinking']={'type':'adaptive'}
         payload['output_config']['effort']=config['effort']
     return call_claude(payload,store,role,stage)

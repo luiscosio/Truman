@@ -46,7 +46,7 @@ Example scenario configuration:
     "Charles III",
     "List of British monarchs"
   ],
-  "generators": {"a": {"model": "qwen-agentworld", "seed": 42, "temperature": 0.2}, "b": {"provider": "anthropic", "model": "claude-sonnet-5", "effort": "medium", "max_tokens": 8192}},
+  "generators": {"a": {"model": "qwen-agentworld", "seed": 42, "temperature": 0.2}, "b": {"provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "medium", "max_tokens": 8192}},
   "preparation": {"max_pages": 30, "max_attempts_per_chunk": 2},
   "runtime": {"mode": "frozen", "unknown_route": "record_and_fail_coverage"}
 }

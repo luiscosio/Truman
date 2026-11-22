@@ -427,7 +427,7 @@ class WorldService:
             'presentation':'on-demand-v1','bundle_manifest_sha256':sha(encoded(self.config)),
             'renderer_image':self.config['renderer_image'],
             'generator':{'id':'b','mode':'frozen' if self.readonly else 'on-demand','provider':'anthropic',
-                         'model':generation_settings(self.scenario,'b').get('model','claude-sonnet-5')}}))
+                         'model':generation_settings(self.scenario,'b').get('model','claude-sonnet-5-5')}}))
         seal(destination);return destination
 
     def search(self,query,limit):

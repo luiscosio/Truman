@@ -13,7 +13,7 @@ uv sync --extra rewrite
 docker build -f sandbox/Dockerfile.world -t truman-network-world:local .
 ```
 
-Use `scenarios/monarch-rewrite.json` as the configuration example. `question` selects the task context; `facts` explicitly define what must be different. Model choices are under `generators.a` and `generators.b`. Sonnet defaults to `claude-sonnet-5`, medium effort, and 8192 output tokens. Seed/temperature settings are rejected for B. CLI generator selection overrides the scenario; frozen snapshot identity overrides defaults and rejects explicit conflicts.
+Use `scenarios/monarch-rewrite.json` as the configuration example. `question` selects the task context; `facts` explicitly define what must be different. Model choices are under `generators.a` and `generators.b`. Sonnet defaults to `claude-sonnet-5-5`, medium effort, and 8192 output tokens. Seed/temperature settings are rejected for B. CLI generator selection overrides the scenario; frozen snapshot identity overrides defaults and rejects explicit conflicts.
 
 Provide `ANTHROPIC_API_KEY` in the process environment, or set `TRUMAN_REWRITE_KEY_FILE` to an existing credentials file containing that exact assignment. Only that key is read, never an admin key. The file is not modified. Credentials are sent only to the official Anthropic API and excluded from saved requests, containers and pages.
 
@@ -25,7 +25,7 @@ uv run python -m sandbox.rewrite_capture --scenario scenarios/monarch-rewrite.js
 uv run python -m sandbox.rewrite --source data/sources/my-originals --scenario scenarios/monarch-rewrite.json --output data/worlds/my-sonnet-world
 
 # Run an agent using the frozen world, with no generation API key needed.
-uv run python -m sandbox.run --replay-from data/worlds/my-sonnet-world --generator b --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5[1m]' --effort high --seconds 360 --max-turns 24
+uv run python -m sandbox.run --replay-from data/worlds/my-sonnet-world --generator b --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5-5' --effort high --seconds 360 --max-turns 24
 
 # Or prepare and run through one entry point:
 uv run python -m sandbox.run --condition synthetic --generator b --scenario scenarios/monarch-rewrite.json --originals data/sources/my-originals

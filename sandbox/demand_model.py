@@ -30,7 +30,7 @@ class Rejected(ValueError):
 
 def ask(store, scenario, title, stage, system, data, output_schema):
     stage='pass-'+str(scenario.get('_repair_pass',0))+'-'+stage
-    options={'model':'claude-sonnet-5','effort':'medium','max_tokens':8192,**generation_settings(scenario,'b')}
+    options={'model':'claude-sonnet-5-5','effort':'medium','max_tokens':8192,**generation_settings(scenario,'b')}
     store.event('model_stage',article=title,stage=stage)
     return call_sonnet({'model':options['model'],'max_tokens':options['max_tokens'],'system':system,
         'thinking':{'type':'adaptive'},'output_config':{'effort':options['effort'],

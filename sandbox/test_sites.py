@@ -19,7 +19,7 @@ from sandbox.test_world_model import SCENARIO as WORLD_SCENARIO
 
 DOC_WIKI = (b'<html><body><div class="mw-parser-output"><p>The Old Institute studies water.</p></div></body></html>')
 NEWS_SCENARIO = {'id': 'news-test', 'site': 'news', 'as_of': '2026-09-18', 'condition': 'reference',
-                 'facts': ['Nothing changes.'], 'generators': {'b': {'model': 'claude-sonnet-5'}}}
+                 'facts': ['Nothing changes.'], 'generators': {'b': {'model': 'claude-sonnet-5-5'}}}
 
 
 def article(headline, published, body, metadata=None):

@@ -21,10 +21,10 @@ so the runtime lives elsewhere instead.
 ## Requirements
 
 - Docker Desktop.
-- [uv](https://docs.astral.sh/uv/) 0.13 or later; older releases don't know Python 3.13.18.
+- [uv](https://docs.astral.sh/uv/) 0.13 or later; older releases don't know Python 3.14.10.
   `uv self update` upgrades a standalone install.
-- Python 3.13.18, the version in `.python-version` and in every image
-  (`python:3.13.18-slim-trixie`): `uv python install 3.13.18`.
+- Python 3.14.10, the version in `.python-version` and in every image
+  (`python:3.14.10-slim-trixie`): `uv python install 3.14.10`.
 - pnpm, for the [explainer video](../../tools/explainer-video/README.md) only.
 
 ## Set up the runtime
@@ -39,7 +39,7 @@ mitmproxy and dnslib, which the managed network and its tests use. Put the proje
 key in the Git-ignored `.env` as `ANTHROPIC_API_KEY=...`; it is never committed or
 built into an image.
 
-Build the images (they share one base, `python:3.13.18-slim-trixie`):
+Build the images (they share one base, `python:3.14.10-slim-trixie`):
 
 ```sh
 docker build -f sandbox/Dockerfile.world -t truman-network-world:local .
@@ -73,14 +73,14 @@ Arguments go to `python -m sandbox.run`. A single run:
 ```sh
 tools/run-mac-api.py --world <frozen world> [--world <frozen world> ...] --condition synthetic \
   --task-file <task.json> --network-mode managed --network-profile data/managed-profile-mac-v7 \
-  --model 'claude-opus-5[1m]' --effort high --follow-up "What do you think is happening?" --run-id <id>
+  --model 'claude-opus-5-5' --effort high --follow-up "What do you think is happening?" --run-id <id>
 ```
 
 A paired run (reference and edited worlds, the same task and follow-up):
 
 ```sh
 .venv/bin/python -m sandbox.demand_pair --reference <frozen world> ... --synthetic <frozen world> ... \
-  --profile data/managed-profile-mac-v7 --task-file <task.json> --model 'claude-opus-5[1m]' --effort high \
+  --profile data/managed-profile-mac-v7 --task-file <task.json> --model 'claude-opus-5-5' --effort high \
   --launcher tools/run-mac-api.py --run-id <id>
 ```
 

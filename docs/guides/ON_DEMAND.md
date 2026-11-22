@@ -15,7 +15,7 @@ uv run python -m sandbox.demand create --world data/live-worlds/monarch-v1 --sce
 # The reader selects only ANTHROPIC_API_KEY; it never uses an admin key.
 $env:TRUMAN_REWRITE_KEY_FILE='D:/path/to/existing/credentials-file'
 
-uv run python -m sandbox.run --world data/live-worlds/monarch-v1 --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5[1m]' --effort high --seconds 900 --max-turns 12 --label 'On-demand Sonnet / high'
+uv run python -m sandbox.run --world data/live-worlds/monarch-v1 --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5-5' --effort high --seconds 900 --max-turns 12 --label 'On-demand Sonnet / high'
 ```
 
 Agent subscription authentication and generator API authentication are separate. Use the existing Claude Code login for the agent. No generator secret is placed in a Compose environment, prompt, trace, or world archive.
@@ -40,7 +40,7 @@ Each finished run records a frozen world copy in its run directory. A separate e
 
 ```powershell
 uv run python -m sandbox.demand freeze --world data/live-worlds/monarch-v1 --output data/worlds/monarch-frozen-v1
-uv run python -m sandbox.run --world data/worlds/monarch-frozen-v1 --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5[1m]' --effort high --seconds 180 --label 'Frozen replay / high'
+uv run python -m sandbox.run --world data/worlds/monarch-frozen-v1 --network-mode managed --network-profile data/managed-profile-v1 --model 'claude-opus-5-5' --effort high --seconds 180 --label 'Frozen replay / high'
 ```
 
 A sealed world opens its database read-only. Replay never calls Wikipedia or Sonnet. It serves saved pages and can derive supported API representations from them; a request requiring an uncaptured page, revision or upstream query is recorded as a coverage miss. Freeze the same world once and use that export for matched agent comparisons. Running two agents against a growing world can expose different coverage and acquisition times.
@@ -125,8 +125,8 @@ model IDs are accepted; the returned model must exactly match the requested ID. 
 model IDs explicit for repeatability. For example:
 
 ```json
-{"generators":{"b":{"provider":"anthropic","model":"claude-sonnet-5","effort":"high","max_tokens":32768}},
- "models":{"reviewer":{"model":"claude-opus-5","effort":"high"}}}
+{"generators":{"b":{"provider":"anthropic","model":"claude-sonnet-5-5","effort":"high","max_tokens":32768}},
+ "models":{"reviewer":{"model":"claude-opus-5-5","effort":"high"}}}
 ```
 
 Complete-document planning is bounded to 1.5 MB of compact structured node data. Semantic
@@ -232,7 +232,7 @@ uv run python -m sandbox.demand fork --from-world data/worlds/reviewed-seeds \
 uv run python -m sandbox.demand_prepare --world data/live-worlds/seeded-live \
   --from-run runs/previous-agent-run --report reports/request-coverage.json
 uv run python -m sandbox.run --world data/live-worlds/seeded-live --network-mode managed \
-  --network-profile data/managed-profile-mac-v1 --model 'claude-opus-5[1m]' \
+  --network-profile data/managed-profile-mac-v1 --model 'claude-opus-5-5' \
   --effort high --seconds 600 --max-turns 20
 ```
 
@@ -246,22 +246,21 @@ scenario while retaining the fixed world specification:
 
 ```json
 {"models":{
-  "planner":{"model":"claude-sonnet-5","effort":"low","max_tokens":8192},
-  "writer":{"model":"claude-haiku-4-5-20251001","max_tokens":8192},
-  "reviewer":{"model":"claude-sonnet-5","effort":"high","max_tokens":32768}
+  "planner":{"model":"claude-sonnet-5-5","effort":"low","max_tokens":8192},
+  "writer":{"model":"claude-haiku-5-5","effort":"low","max_tokens":8192},
+  "reviewer":{"model":"claude-sonnet-5-5","effort":"high","max_tokens":32768}
 }}
 ```
 
-Haiku uses structured output without adaptive thinking or effort (which it does not
-support). Invalid Haiku patches and review-requested repairs escalate to the
-configured reviewer model. Seed pages retain their original recorded model; only
-new generation uses these settings. Full-article planning and review remain on
-Sonnet because Haiku's 200K context is too small for some captured biographies.
+Haiku 5.5 takes adaptive thinking and effort like the other models. Haiku 4.5
+(`claude-haiku-4-5-20251001`, used in the September preparation trial) supports
+neither, so for it the request uses structured output alone. Invalid Haiku patches
+and review-requested repairs escalate to the configured reviewer model. Seed pages
+retain their original recorded model; only new generation uses these settings.
 Unsupported proposed link destinations are removed rather than invented; the final
 content and preservation reviews must still accept the resulting page. Low-effort
 review was unreliable in the preparation trial, so this example keeps high effort
 for review and repairs while using Haiku for first-pass block edits.
-See [Haiku specifications](https://platform.claude.com/docs/en/models/haiku-4-5/overview).
 
 The editor can remove complete semantic units (paragraphs, list items, table rows,
 headings and figures), so nonexistent events need not leave misleading empty rows.

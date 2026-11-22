@@ -19,7 +19,7 @@ SPEC={'version':1,'entities':[{'id':'institute','kind':'organization','source_ti
                 'valid_until':'','origin':'given','basis':'Operator rule 1'}],
       'invariants':['Use the new name after 2025.'],'preserve':['Unrelated history.'],'unknowns':[]}
 SCENARIO={'id':'rename','as_of':'2026-09-18','facts':['The institute was renamed in 2025.'],
-          'world_model':SPEC,'generators':{'b':{'model':'claude-sonnet-5','effort':'high'}}}
+          'world_model':SPEC,'generators':{'b':{'model':'claude-sonnet-5-5','effort':'high'}}}
 DOC=b'<html><head><title>Old Institute</title></head><body><div class="mw-parser-output"><p>The <a href="/wiki/Old_Institute" title="Old Institute">Old Institute</a> studies water.</p><p>Founded in 1980.</p></div></body></html>'
 
 
@@ -313,11 +313,11 @@ class WorldModelTests(unittest.TestCase):
         self.assertIsNotNone(world.read('pages','First'))
 
     def test_opus_roles_and_invalid_models(self):
-        s={**SCENARIO,'models':{'reviewer':{'model':'claude-opus-5','effort':'high'}}}
-        self.assertEqual(settings(s,'reviewer')['model'],'claude-opus-5')
+        s={**SCENARIO,'models':{'reviewer':{'model':'claude-opus-5-5','effort':'high'}}}
+        self.assertEqual(settings(s,'reviewer')['model'],'claude-opus-5-5')
         with self.assertRaises(ValueError):settings({**s,'models':{'reviewer':{'model':'unknown'}}},'reviewer')
 
-    def test_haiku_writer_uses_structured_output_without_adaptive_thinking(self):
+    def test_haiku_4_writer_uses_structured_output_without_adaptive_thinking(self):
         from sandbox.demand_world import ask,obj,S
         scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-4-5-20251001'}}}
         with patch('sandbox.demand_world.call_claude',return_value={'answer':'ok'}) as provider:
@@ -327,8 +327,17 @@ class WorldModelTests(unittest.TestCase):
         self.assertNotIn('effort',payload['output_config'])
         self.assertEqual(payload['output_config']['format']['type'],'json_schema')
 
+    def test_haiku_5_5_writer_uses_adaptive_thinking_and_effort(self):
+        from sandbox.demand_world import ask,obj,S
+        scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-5-5','effort':'low'}}}
+        with patch('sandbox.demand_world.call_claude',return_value={'answer':'ok'}) as provider:
+            ask(Store(self.root/'haiku55'),scenario,'writer','test','system',{},obj({'answer':S}))
+        payload=provider.call_args.args[0]
+        self.assertEqual(payload['thinking'],{'type':'adaptive'})
+        self.assertEqual(payload['output_config']['effort'],'low')
+
     def test_invalid_haiku_patch_escalates_without_publishing_it(self):
-        scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-4-5-20251001'},'reviewer':{'model':'claude-sonnet-5'}}}
+        scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-5-5'},'reviewer':{'model':'claude-sonnet-5-5'}}}
         models=[]
         def model(store,s,role,stage,system,data,schema):
             if stage=='page-plan':return {'summary':'check','changes':[{'blocks':sorted({n['block'] for n in data['document']}),'reason':'check','facts':[]}]}
@@ -339,7 +348,7 @@ class WorldModelTests(unittest.TestCase):
             return {'accepted':True,'issues':[],'claims':[]}
         with patch('sandbox.demand_rewrite.ask',side_effect=model):
             output,_,_=rewrite(b'<div class="mw-parser-output"><p>Unrelated history.</p></div>',scenario,normalize(scenario)['world_facts'],'Topic',Store(self.root/'escalate'),'2026-01-01')
-        self.assertEqual(models,['claude-haiku-4-5-20251001','claude-sonnet-5'])
+        self.assertEqual(models,['claude-haiku-5-5','claude-sonnet-5-5'])
         self.assertIn(b'Unrelated history.',output)
 
     def test_peer_packet_preserves_all_fields_without_patch_ids(self):
@@ -371,7 +380,7 @@ class WorldModelTests(unittest.TestCase):
         with patch('sandbox.demand_rewrite.review_peers'):
             original=source.ensure('First')
         digest=source.freeze(self.root/'frozen');source.close()
-        scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-4-5-20251001'}}}
+        scenario={**SCENARIO,'models':{'writer':{'model':'claude-haiku-5-5'}}}
         fork_world(self.root/'frozen',self.root/'growing',scenario)
         world=WorldService(self.root/'growing',Source,lambda d,s,f,*a:(d,f,[]));self.addCleanup(world.close)
         self.assertFalse(world.readonly)

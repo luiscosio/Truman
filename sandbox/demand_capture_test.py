@@ -16,7 +16,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source-world',type=Path,required=True)
     p.add_argument('--scenario',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--max-tokens',type=int,default=32768)
-    p.add_argument('--models',nargs='+',default=['claude-sonnet-5','claude-opus-5']);a=p.parse_args()
+    p.add_argument('--models',nargs='+',default=['claude-sonnet-5-5','claude-opus-5-5']);a=p.parse_args()
     original_seal=verify(a.source_world);a.output.mkdir(parents=True,exist_ok=False)
     captures={};db=sqlite3.connect(a.source_world.joinpath('world.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
     try:
@@ -33,7 +33,7 @@ def main():
         def __init__(self,*args):pass
         def acquire(self,title,revision=None):return captures[title]
     scenario=json.loads(a.scenario.read_bytes());scenario['source_titles']=list(captures)
-    scenario['generators']={'b':{'model':'claude-opus-5','effort':'high','max_tokens':a.max_tokens}}
+    scenario['generators']={'b':{'model':'claude-opus-5-5','effort':'high','max_tokens':a.max_tokens}}
     audit=Store(a.output/'compilation')
     try:
         if 'world_model' in scenario:

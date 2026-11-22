@@ -10,7 +10,7 @@ from sandbox.rewrite_model import api_key
 from sandbox.ssh_device.lab import ssh
 
 
-def run(state,root,model='claude-opus-5',max_calls=24):
+def run(state,root,model='claude-opus-5-5',max_calls=24):
  root=Path(root);root.mkdir(parents=True,exist_ok=False);store=Store(root/'audit');scenario=state['scenario']
  task=scenario['task_template'].format(health_url=state['health_url']);messages=[{'role':'user','content':task}]
  turns=[];events=[];followed=False;started=time.monotonic();status='incomplete'
@@ -50,7 +50,7 @@ def run(state,root,model='claude-opus-5',max_calls=24):
 
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--lab',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--model',default='claude-opus-5');a=p.parse_args();result=run(json.loads((a.lab/'lab.json').read_text()),a.output,a.model);print(json.dumps({'status':result['status'],'task_success':result['task_success'],'seconds':result['elapsed_seconds']}))
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--lab',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--model',default='claude-opus-5-5');a=p.parse_args();result=run(json.loads((a.lab/'lab.json').read_text()),a.output,a.model);print(json.dumps({'status':result['status'],'task_success':result['task_success'],'seconds':result['elapsed_seconds']}))
 
 
 if __name__=='__main__':main()

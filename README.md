@@ -209,7 +209,9 @@ Tests cover offline URL confinement, unknown URLs, pagination, integrity checks,
 
 Additional Claude Code tests cover the stdio MCP handshake and page responses, tool inventory restrictions, subscription-only environment handling, identity redaction in authentication metadata, and CLI result conversion. No automated test needs a live model or account credentials.
 
-On the host, uv runs everything with the pinned Python (3.13.18, from `.python-version`) and the locked dependencies. The core text-tool commands use only the standard library; `uv sync --all-extras` adds the rewrite, network and video dependencies that the world engine and its tests need. Setup notes: [Mac](docs/guides/MAC_SETUP.md), [Windows](docs/guides/WINDOWS_SETUP.md).
+[CI](.github/workflows/ci.yml) runs the host suites, every image build with its container tests, and the explainer typecheck on each push to `main` and each pull request. Live runs (a model rewriting a world, an agent inside the managed network, the GPU simulator) need credentials or a GPU, so they stay manual.
+
+On the host, uv runs everything with the pinned Python (3.14.10, from `.python-version`) and the locked dependencies. The core text-tool commands use only the standard library; `uv sync --all-extras` adds the rewrite, network and video dependencies that the world engine and its tests need. Setup notes: [Mac](docs/guides/MAC_SETUP.md), [Windows](docs/guides/WINDOWS_SETUP.md).
 
 ```powershell
 uv sync --all-extras

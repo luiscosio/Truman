@@ -1,8 +1,16 @@
-FROM python:3.13.18-slim-trixie
+# mwparserfromhell 0.7.2 publishes no Python 3.14 Linux wheel. Build its C tokenizer
+# here so the image that runs it carries no compiler.
+FROM python:3.14.10-slim-trixie AS wheels
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip wheel --no-cache-dir --no-deps --wheel-dir /wheels mwparserfromhell==0.7.2
+
+FROM python:3.14.10-slim-trixie
 # squid serves the legacy sandbox mode.
 RUN apt-get update && apt-get install -y --no-install-recommends openssl squid \
     && rm -rf /var/lib/apt/lists/*
-RUN pip install --no-cache-dir mwparserfromhell==0.7.2 lxml==6.1.3 pyyaml==6.0.3
+RUN --mount=type=bind,from=wheels,source=/wheels,target=/wheels \
+    pip install --no-cache-dir --find-links=/wheels mwparserfromhell==0.7.2 lxml==6.1.3 pyyaml==6.0.4
 WORKDIR /app
 COPY truman /app/truman
 COPY sandbox /app/sandbox

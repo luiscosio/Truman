@@ -95,7 +95,7 @@ def apply(document, wiki, spans, value):
 
 
 def generate(store, title, spans, scenario, validate):
-    settings = {'model':'claude-sonnet-5','effort':'medium','max_tokens':8192, **generation_settings(scenario,'b')}
+    settings = {'model':'claude-sonnet-5-5','effort':'medium','max_tokens':8192, **generation_settings(scenario,'b')}
     previous_error = None
     for attempt in range(scenario.get('preparation', {}).get('max_attempts_per_page', 2)):
         payload = {'model':settings['model'], 'max_tokens':settings['max_tokens'], 'system':SYSTEM,
@@ -128,7 +128,7 @@ def prepare(source, scenario, destination, control=False):
                 'renderer_image': subprocess.check_output(['docker', 'image', 'inspect', 'truman-network-world:local', '--format', '{{.Id}}'], text=True).strip(),
                 'generator': {'id': 'b', 'mode': 'identity' if control else 'rewrite', 'scenario_sha256': sha(encoded(scenario)),
                     'source_seal': source_seal, 'provider':'anthropic' if not control else None,
-                    'model':generation_settings(scenario,'b').get('model','claude-sonnet-5') if not control else None},
+                    'model':generation_settings(scenario,'b').get('model','claude-sonnet-5-5') if not control else None},
                 'siteinfo': source_manifest['siteinfo'], 'aliases': {},
                 'limitations': source_manifest['limitations'] + [
                     'Edits are limited to unambiguous shared text spans; this is not a general template/infobox rewriter.',

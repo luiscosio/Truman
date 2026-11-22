@@ -71,8 +71,8 @@ def call_claude(payload, store, article, attempt):
         raise ProviderBlocked(_blocked_reason)
     if not payload['model'].startswith(('claude-sonnet-', 'claude-opus-', 'claude-fable-', 'claude-haiku-')):
         raise ValueError('Unsupported Claude rewrite model')
-    if payload['model'].startswith('claude-haiku-'):
-        # Legacy generators also build adaptive requests. Normalize before
+    if payload['model'].startswith('claude-haiku-4'):
+        # Haiku 4.5 takes neither adaptive thinking nor effort. Legacy generators also build adaptive requests. Normalize before
         # recording so the audit contains exactly what this model receives.
         payload={**payload,'output_config':{k:v for k,v in payload.get('output_config',{}).items() if k!='effort'}}
         if payload.get('thinking',{}).get('type')=='adaptive':payload.pop('thinking')
