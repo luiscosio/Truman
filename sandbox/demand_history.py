@@ -1,7 +1,8 @@
-"""Revisions a world adds to an article's history: the edits a real event would leave.
+"""Revisions a world adds to a page's public history: the edits a real event would leave.
 
-A real change to a watched article arrives as an edit with a matching summary, often a
-revert and a re-revert, and a talk-page thread. A world that only rewrites captured
+On a site with public revision history (a wiki, `history.public: true` in its profile), a
+real change to a watched page arrives as an edit with a matching summary, often a revert
+and a re-revert, and a talk-page thread. A world that only rewrites captured
 revisions shows the change riding silently on some unrelated real edit. These helpers
 weave added revisions into the article's cached revision lists, in time order, each with
 an id between its neighbours; the next revision takes it as its parent, and its content
@@ -39,6 +40,8 @@ def add_revision(world, key, timestamp, user, comment, value):
     every captured one becomes the article's current revision; its `value` should then be
     the current page. Returns the new id.
     """
+    if not world.site.history.get('public'):
+        raise ValueError(f'{world.site.id} has no public revision history to add {key!r} revisions to')
     found = windows(world, key)
     widest = max(found, key=lambda w: len(w[2]), default=(None, 0, []))[2]
     older = [r for r in widest if r['timestamp'] <= timestamp]
@@ -68,7 +71,7 @@ def add_revision(world, key, timestamp, user, comment, value):
             records = [{**r, 'parentid': revid} if r['revid'] == after['revid'] else r for r in records]
         world.db.execute('UPDATE cache SET value=? WHERE key=?', (json.dumps(records), cache_key))
     page = {**value['page'], 'revision_id': revid, 'revision_at': timestamp,
-            'source_url': f'https://en.wikipedia.org/w/index.php?oldid={revid}'}
+            'source_url': world.site.version_url(revid, key)}
     added = {**value, 'record': record, 'page': page}
     if after:
         for table, where, args in (('versions', 'key=? AND revision=?', (key, after['revid'])), ('pages', 'key=?', (key,))):

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from sandbox.demand import WorldService, create
 from sandbox.demand_prepare import prepare_history
-from sandbox.sites.wikipedia.history import add_revision
+from sandbox.demand_history import add_revision
 from sandbox.test_demand import DOCUMENT, SCENARIO, Source, writer
 
 

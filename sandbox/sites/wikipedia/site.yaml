@@ -40,6 +40,16 @@ links:
 versions:
   url: '{origin}/w/index.php?oldid={id}'
 
+# Public revision history: added event edits (sandbox.manual_world) appear in it, with
+# ids placed among the wiki's real ones by time, and diffs follow.
+history:
+  public: true
+
+# Hooks that write a {cite} placeholder in hand edits as this site cites a source.
+citations:
+  html: cite_html
+  text: cite_wikitext
+
 # Engine features this site supports; scenarios choose with site_options.
 # raw: how action=raw text is made. native rewrites the captured source with
 # its hook; other modes derive text from the accepted DOM with theirs. format

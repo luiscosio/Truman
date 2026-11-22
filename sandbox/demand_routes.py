@@ -84,7 +84,7 @@ class Context:
             raise self.invalid('timestamp', name=name, value=raw)
 
     def out(self, value, status=200, mime='application/json; charset=utf-8', coverage='derived', proof=None, headers=None):
-        body = value if isinstance(value, bytes) else json.dumps(value, ensure_ascii=False).encode()
+        body = value if isinstance(value, bytes) else self.site.json(value)
         return status, mime, body, headers or {}, coverage, proof
 
     def error(self, name, coverage, proof=None, **fields):

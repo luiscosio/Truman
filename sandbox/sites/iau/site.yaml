@@ -35,6 +35,10 @@ links:
 versions:
   url: '{origin}/{key}'
 
+# Articles have no public revision history; an event shows only in the published page.
+history:
+  public: false
+
 options:
   raw:
     default: text

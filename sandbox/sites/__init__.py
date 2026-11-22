@@ -78,6 +78,12 @@ class Site:
         self.options = data.get('options', {})
         # How a frozen world answers requests outside its capture (see docs/guides/SITES.md).
         self.frozen = data.get('frozen', {})
+        # Whether pages have a public revision history that added event edits appear in.
+        self.history = data.get('history', {'public': False})
+        # Hooks that write a citation into edited pages (see sandbox.manual_world).
+        self.citations = data.get('citations', {})
+        # JSON responses: compact (most real APIs) or spaced (Python's json.dumps default).
+        self.json_style = data.get('json', 'compact')
         self.params = data.get('params', {})
         self.messages = data.get('messages', {})
         self.errors = data['errors']
@@ -102,6 +108,11 @@ class Site:
         require(isinstance(self.content.get('lead', ''), str), 'content.lead must be an XPath when present')
         require(re.search(r'\{(id|key)\}', self.versions.get('url', '')), 'versions.url needs an {id} or {key} placeholder')
         require(isinstance(self.rewrite.get('scripts', []), list), 'rewrite.scripts must be a list')
+        require(isinstance(self.history.get('public'), bool), 'history.public must be true or false')
+        require(self.json_style in ('compact', 'spaced'), 'json must be compact or spaced')
+        for kind, hook in self.citations.items():
+            require(kind in ('html', 'text'), 'citations may only name html and text hooks')
+            require(callable(getattr(self.module, hook, None)), 'Missing citation hook: ' + str(hook))
         for name, spec in self.params.items():
             require(spec.get('type') in PARAM_TYPES, 'Unknown type for parameter ' + name)
             require(spec['type'] != 'enum' or spec.get('values'), 'Enum parameter needs values: ' + name)
@@ -274,6 +285,11 @@ class Site:
         """The lead elements of a page body; [] when the profile defines no lead."""
         return body.xpath(self.content['lead']) if self.content.get('lead') else []
 
+    def json(self, value):
+        """A JSON response body in this site's style."""
+        separators = (',', ':') if self.json_style == 'compact' else (', ', ': ')
+        return json.dumps(value, ensure_ascii=False, separators=separators).encode()
+
     def error(self, name, **fields):
         """Render a profile error template; placeholders use {field} and constants."""
         spec = self.errors[name]
@@ -287,6 +303,6 @@ class Site:
             if isinstance(value, list):
                 return [fill(v) for v in value]
             return value
-        body = (json.dumps(fill(spec['json']), ensure_ascii=False).encode() if 'json' in spec
+        body = (self.json(fill(spec['json'])) if 'json' in spec
                 else fill(spec['body']).encode())
         return spec['status'], spec['mime'], body, fill(spec.get('headers', {}))

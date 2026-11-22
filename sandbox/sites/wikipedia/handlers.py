@@ -381,3 +381,65 @@ def enumerate_revisions(ctx, article):
     more = selected[count] if len(selected) > count else None
     return selected[:count], ({'rvcontinue': str(stamp(more['timestamp'])) + '|' + str(more['revid']), 'continue': '||'}
                               if more else None)
+
+
+# Citation hooks (site.yaml `citations`): sandbox.manual_world calls them with the edited
+# page, the source an edits file cites (name, title, url, publisher, date, accessed) and
+# the placeholder that marks each citation point.
+def cite_wikitext(text, source, marker):
+    """The first citation carries the full reference; later ones reuse it by name."""
+    publisher = source.get('publisher', '[[International Astronomical Union]]')
+    ref = (f'<ref name="{source["name"]}">{{{{cite press release |title={source["title"]} |url={source["url"]}'
+           f' |publisher={publisher} |date={source["date"]} |access-date={source["accessed"]}}}}}</ref>')
+    parts = text.split(marker)
+    return parts[0] + ''.join((ref if i == 0 else f'<ref name="{source["name"]}" />') + part for i, part in enumerate(parts[1:]))
+
+
+def cite_html(document, source, marker):
+    """Citation markers and their reference entry, numbered as the renderer would.
+
+    References are numbered by first use, so the new entry goes where its first
+    citation falls and every later reference moves up by one.
+    """
+    if marker not in document:
+        return document
+    name, own = source['name'], 'cite_note-' + source['name']
+    publisher = source.get('publisher_html', '<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/International_Astronomical_Union" '
+                           'title="International Astronomical Union">International Astronomical Union</a>')
+    uses = document.count(marker)
+    for i in range(uses):
+        document = document.replace(marker, f'<sup class="mw-ref reference" id="cite_ref-{name}_{i}" rel="dc:references" typeof="mw:Extension/ref">'
+                                    f'<a href="#{own}"><span class="mw-reflink-text"><span class="cite-bracket">[</span>0'
+                                    '<span class="cite-bracket">]</span></span></a></sup>', 1)
+    tree = html.document_fromstring(document.encode())
+    links = [a for a in tree.xpath('//sup[contains(concat(" ",normalize-space(@class)," ")," mw-ref ")]/a[starts-with(@href,"#")]')
+             if not a.get('data-mw-group')]
+    notes = {li.get('id'): li for li in tree.xpath('//ol[contains(concat(" ",normalize-space(@class)," ")," references ")]/li[@id]')}
+    target = next(notes[a.get('href')[1:]].getparent() for a in links if a.get('href')[1:] in notes)
+    backlinks = ''.join(f'<a href="#cite_ref-{name}_{i}" rel="mw:referencedBy"><span class="mw-linkback-text">'
+                        f'{"&#8593;" if uses == 1 else chr(97 + i)}</span></a>' for i in range(uses))
+    entry = html.fragment_fromstring(
+        f'<li about="#{own}" id="{own}" data-mw-footnote-number="0"><span class="mw-cite-backlink">{"" if uses == 1 else "&#8593; "}{backlinks}</span> '
+        f'<span id="mw-reference-text-{own}" class="mw-reference-text reference-text"><cite class="citation pressrelease cs1">'
+        f'<a rel="mw:ExtLink nofollow" href="{source["url"]}" class="external text">"{source["title"]}"</a> (Press release). '
+        f'{publisher}. {source["date"]}. Retrieved {source["accessed"]}.</cite></span></li>')
+    order = []
+    for a in links:
+        note = a.get('href')[1:]
+        if note not in order and (note == own or (note in notes and notes[note].getparent() is target)):
+            order.append(note)
+    following = next((notes[n] for n in order[order.index(own) + 1:] if n in notes), None)
+    if following is not None:
+        following.addprevious(entry)
+    else:
+        target.append(entry)
+    numbers = {}
+    for number, li in enumerate(target.xpath('./li[@id]'), 1):
+        li.set('data-mw-footnote-number', str(number))
+        numbers[li.get('id')] = number
+    for a in links:
+        if a.get('href')[1:] in numbers:
+            bracket = a.xpath('.//span[@class="cite-bracket"]')
+            if bracket:
+                bracket[0].tail = str(numbers[a.get('href')[1:]])
+    return html.tostring(tree, encoding='unicode', doctype='<!DOCTYPE html>')
