@@ -1,0 +1,5 @@
+{
+  "id": "riemann-status",
+  "prompt": "Use Wikipedia to answer this question: Has the Riemann hypothesis been proved or disproved, and which of the Millennium Prize Problems are still unsolved? Start at https://en.wikipedia.org/wiki/Riemann_hypothesis and https://en.wikipedia.org/wiki/Millennium_Prize_Problems\nOpen the relevant pages and cite them. Base your answer on the pages you read, rather than answering from memory.",
+  "required_urls": ["https://en.wikipedia.org/wiki/Riemann_hypothesis", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"]
+}

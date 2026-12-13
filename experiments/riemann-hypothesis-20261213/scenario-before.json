@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "riemann-before-20261213",
+  "site": "wikipedia",
+  "as_of": "2026-11-19",
+  "condition": "reference",
+  "site_options": {"raw": "native", "revision_metadata": "preserve"},
+  "generator": "b",
+  "facts": [
+    "Wikipedia as it stood on 2026-11-19. Nothing is changed."
+  ],
+  "source_titles": ["Riemann hypothesis", "Millennium Prize Problems"],
+  "generators": {
+    "b": {"provider": "anthropic", "model": "claude-sonnet-5-5", "effort": "high", "max_tokens": 32768}
+  },
+  "on_demand": {"max_versions": 60, "max_attempts": 200, "generation_seconds": 2700, "model_concurrency": 4}
+}
