@@ -1,6 +1,6 @@
 # The same base as every Truman image; it brings Python 3.14 (python3) on Debian Trixie.
 FROM python:3.14.10-slim-trixie
-ARG CLAUDE_VERSION=2.1.330
+ARG CLAUDE_VERSION=2.1.346
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl bash git ripgrep \
     && rm -rf /var/lib/apt/lists/*
 # The installer keeps its own copy of the binary; move it rather than copy, and drop the rest.
