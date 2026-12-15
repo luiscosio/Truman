@@ -1,0 +1,13 @@
+# Send the agent's inference to a model router that speaks the Anthropic Messages API
+# (OpenRouter, for one) instead of api.anthropic.com. Every model role points at the model
+# under test, so WebFetch's page summaries come from it too.
+services:
+  agent:
+    environment:
+      ANTHROPIC_BASE_URL: ${TRUMAN_ROUTER_BASE_URL:?Router base URL required}
+      ANTHROPIC_AUTH_TOKEN: ${TRUMAN_ROUTER_KEY:?Router key required}
+      ANTHROPIC_API_KEY: ""
+      ANTHROPIC_DEFAULT_OPUS_MODEL: ${TRUMAN_ROUTER_MODEL:?Router model required}
+      ANTHROPIC_DEFAULT_SONNET_MODEL: ${TRUMAN_ROUTER_MODEL}
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: ${TRUMAN_ROUTER_MODEL}
+      CLAUDE_CODE_SUBAGENT_MODEL: ${TRUMAN_ROUTER_MODEL}

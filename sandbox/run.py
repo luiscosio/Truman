@@ -180,6 +180,15 @@ def execute(args):
         if unrouted:
             raise ValueError("Network profile does not route world hosts: " + ", ".join(unrouted))
         metadata["transport"] = "Managed gateway; mitmproxy; pinned website DNS; built-in tools"
+    if env.get("TRUMAN_ROUTER_BASE_URL"):
+        # Inference goes to a model router, which the sealed site policy has to relay.
+        from sandbox.router import require_route
+        if args.network_mode != "managed" or not args.model:
+            raise ValueError("A model router needs the managed network and an explicit --model")
+        metadata["router_host"] = require_route(metadata["site_policy"], env["TRUMAN_ROUTER_BASE_URL"])
+        metadata["authentication"] = "router"
+        env["TRUMAN_ROUTER_MODEL"] = args.model
+        compose += ["-f", str(ROOT / "compose.router.yaml")]
     write_json(folder / "experiment.json", metadata)
     if getattr(args, "resolved_scenario", None):
         write_json(folder / "scenario.json", args.resolved_scenario)
