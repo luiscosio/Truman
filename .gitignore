@@ -7,7 +7,9 @@ runs/
 reports/
 dist/
 build/
-.claude/
+!.claude/
+.claude/*
+!.claude/skills/
 .credentials.json
 *.pem
 *.key

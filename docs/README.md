@@ -14,6 +14,7 @@
 | [Managed network](guides/MANAGED_NETWORK.md) | The mitmproxy gateway, site policy and pinned DNS used by current runs |
 | [Recording and repeatability](guides/REPRODUCIBILITY.md) | Sealed archives, frozen worlds and replay |
 | [Local Qwen simulator](guides/QWEN.md) | Generating pages with a local model |
+| [Run stories](../.claude/skills/run-story/SKILL.md) | Turning a paired run into a plain-language HTML story (`python -m sandbox.story`) |
 
 ## Results
 
