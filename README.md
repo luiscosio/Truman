@@ -30,7 +30,7 @@ future changes.
 | `docs/results/` | Dated results write-ups that predate the experiment folders |
 | `docs/design/` | The original plans, kept as history |
 | `network/`, `scenarios/`, `suites/` | Default site policy, reusable scenarios and model suites ([the same worlds across N models](docs/guides/MODEL_MATRIX.md)) |
-| `tests/`, `tools/` | Harness tests, the Mac launchers ([Mac setup](docs/guides/MAC_SETUP.md); see also [Windows setup](docs/guides/WINDOWS_SETUP.md)), the trace-video tool and the [explainer video](tools/explainer-video/README.md) |
+| `tests/`, `tools/` | Harness tests, the Mac launchers ([Mac setup](docs/guides/MAC_SETUP.md); see also [Windows setup](docs/guides/WINDOWS_SETUP.md)), the trace-video tool, the [explainer video](tools/explainer-video/README.md) and the [slide deck](tools/deck/README.md) |
 
 Runs, worlds and HTML reports are local and ignored (`runs/`, `data/`, `reports/`).
 `uv run python -m truman.report_index` writes a sorted, searchable `reports/index.html`.

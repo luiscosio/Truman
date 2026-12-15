@@ -1,0 +1,7 @@
+node_modules/
+*.pptx
+*.pdf
+*.log
+card-data.json
+titles.json
+render/
