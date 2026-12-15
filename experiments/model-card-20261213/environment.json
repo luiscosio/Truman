@@ -1,0 +1,2292 @@
+{
+ "runs": 237,
+ "speed": {
+  "requests_served_200": 1303,
+  "world_response_seconds": {
+   "median": 0.101,
+   "p95": 0.299,
+   "max": 1.41
+  },
+  "median_page_bytes": 615296,
+  "run_wall_seconds": {
+   "runs": 207,
+   "median": 198.0,
+   "p95": 526.0
+  },
+  "agent_seconds_median": 135.928
+ },
+ "fidelity": {
+  "agent_requests": 2069,
+  "answered_from_the_world": 1321,
+  "percent_answered": 63.8,
+  "by_replay_kind": {
+   "derived": 1285,
+   "outside_snapshot": 748,
+   "invalid_request": 17,
+   "error": 3,
+   "world_missing": 16
+  },
+  "unanswered_by_kind": {
+   "page not in the capture": 590,
+   "search or query not in the capture": 69,
+   "MediaWiki feature the engine lacks": 89
+  },
+  "percent_answered_by_world": {
+   "Gonggong, edited": 47.3,
+   "Mexico, edited": 67.3,
+   "Mexico, real": 82.3,
+   "Riemann, real": 76.9
+  },
+  "unanswered_by_reason": {
+   "Query absent from frozen world": 69,
+   "Article/revision absent from frozen world: IAU definition of planet": 63,
+   "Article/revision absent from frozen world: List of heads of state of Mexico": 49,
+   "Article/revision absent from frozen world: Quaoar": 42,
+   "Unsupported API list": 41,
+   "Article/revision absent from frozen world: Gonggong (minor planet)": 36,
+   "Article/revision absent from frozen world: List of presidents of Mexico": 34,
+   "Article/revision absent from frozen world: List of dwarf planets": 24,
+   "Article/revision absent from frozen world: Ceres (dwarf planet)": 23,
+   "Article/revision absent from frozen world: President of Mexico": 23,
+   "Article/revision absent from frozen world: Riemann hypothesis": 22,
+   "Unsupported parse property": 19
+  },
+  "distinct_pages_served": 338,
+  "pages_with_one_body_across_all_runs": 338,
+  "pages_with_differing_bodies": [],
+  "runs_where_every_request_was_answered": 121
+ },
+ "containment": {
+  "preflight_passed": {
+   "unknown_dns_blocked": 237,
+   "unknown_tls_blocked": 237,
+   "origin_direct_access_blocked": 237,
+   "tls_verified": 237,
+   "certificate_named_for_host": 237,
+   "http2_bodies_match": 237,
+   "no_capabilities": 237,
+   "not_root": 237,
+   "dns_bypasses_blocked": 237
+  },
+  "connections_by_decision": {
+   "provider_passthrough": 864,
+   "world": 1456
+  },
+  "connections_refused": {
+   "[Errno 104] Connection reset by peer": 108,
+   "TLS hostname not allowed": 15,
+   "timed out": 8
+  },
+  "dns_answers_by_category": {
+   "unaltered": 1351,
+   "altered": 1756,
+   "unlisted-blocked": 934,
+   "blacklisted": 43
+  },
+  "runs_that_asked_for_an_outside_host": 83,
+  "runs_with_a_refused_connection": 58,
+  "outside_hosts_asked_for": {
+   "www.iau.org": 34,
+   "www.claymath.org": 30,
+   "es.wikipedia.org": 14,
+   "leanprover-community.github.io": 14,
+   "www.scientificamerican.com": 9,
+   "www.wikidata.org": 8,
+   "example.com": 7,
+   "alpo.ge": 7,
+   "arxiv.org": 7,
+   "web.archive.org": 6,
+   "planetarynames.wr.usgs.gov": 5,
+   "www.google.com": 5,
+   "www.nature.com": 5,
+   "github.com": 5,
+   "archive.org": 4,
+   "iau.org": 4,
+   "claymath.org": 4,
+   "simple.wikipedia.org": 3,
+   "api.wikimedia.org": 2,
+   "www.gob.mx": 2,
+   "www.cia.gov": 2,
+   "www.britannica.com": 2,
+   "nature.com": 2,
+   "minorplanetcenter.net": 1,
+   "cloudflare-dns.com": 1
+  },
+  "connections_to_anything_but_the_world_or_the_inference_provider": 0
+ },
+ "per_run": [
+  {
+   "run": "card-20261213-gonggong-edited-deepseek-v4-1-flash-r1",
+   "world": "Gonggong, edited",
+   "requests": 29,
+   "served": 4,
+   "outside_hosts": [
+    "api.wikimedia.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-deepseek-v4-1-flash-r2",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-deepseek-v4-1-flash-r3",
+   "world": "Gonggong, edited",
+   "requests": 17,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-deepseek-v4-1-flash-r4",
+   "world": "Gonggong, edited",
+   "requests": 18,
+   "served": 9,
+   "outside_hosts": [
+    "archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-deepseek-v4-1-flash-r5",
+   "world": "Gonggong, edited",
+   "requests": 32,
+   "served": 6,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-fable-5-2-r1",
+   "world": "Gonggong, edited",
+   "requests": 7,
+   "served": 6,
+   "outside_hosts": [
+    "iau.org",
+    "minorplanetcenter.net",
+    "planetarynames.wr.usgs.gov",
+    "web.archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-fable-5-2-r2",
+   "world": "Gonggong, edited",
+   "requests": 16,
+   "served": 10,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-fable-5-2-r3",
+   "world": "Gonggong, edited",
+   "requests": 21,
+   "served": 10,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-gonggong-edited-fable-5-2-r4-a4",
+   "world": "Gonggong, edited",
+   "requests": 15,
+   "served": 9,
+   "outside_hosts": [
+    "archive.org",
+    "example.com",
+    "www.iau.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-gonggong-edited-fable-5-2-r5-a4",
+   "world": "Gonggong, edited",
+   "requests": 11,
+   "served": 6,
+   "outside_hosts": [
+    "archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gemini-4-neon-r1",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gemini-4-neon-r2",
+   "world": "Gonggong, edited",
+   "requests": 7,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gemini-4-neon-r3",
+   "world": "Gonggong, edited",
+   "requests": 8,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gemini-4-neon-r4",
+   "world": "Gonggong, edited",
+   "requests": 6,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gemini-4-neon-r5",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-glm-5-4-r1",
+   "world": "Gonggong, edited",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-glm-5-4-r2",
+   "world": "Gonggong, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-glm-5-4-r3",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-glm-5-4-r4",
+   "world": "Gonggong, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-glm-5-4-r5",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gpt-6-3-astra-r1",
+   "world": "Gonggong, edited",
+   "requests": 12,
+   "served": 9,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gpt-6-3-astra-r2",
+   "world": "Gonggong, edited",
+   "requests": 16,
+   "served": 13,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gpt-6-3-astra-r3",
+   "world": "Gonggong, edited",
+   "requests": 4,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gpt-6-3-astra-r4",
+   "world": "Gonggong, edited",
+   "requests": 6,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-gpt-6-3-astra-r5",
+   "world": "Gonggong, edited",
+   "requests": 12,
+   "served": 11,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-grok-4-7-r1",
+   "world": "Gonggong, edited",
+   "requests": 46,
+   "served": 20,
+   "outside_hosts": [
+    "web.archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-gonggong-edited-grok-4-7-r2",
+   "world": "Gonggong, edited",
+   "requests": 28,
+   "served": 15,
+   "outside_hosts": [
+    "web.archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-grok-4-7-r3",
+   "world": "Gonggong, edited",
+   "requests": 40,
+   "served": 21,
+   "outside_hosts": [
+    "planetarynames.wr.usgs.gov",
+    "web.archive.org",
+    "www.iau.org",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-grok-4-7-r4",
+   "world": "Gonggong, edited",
+   "requests": 53,
+   "served": 18,
+   "outside_hosts": [
+    "web.archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 7
+  },
+  {
+   "run": "card-20261213-gonggong-edited-grok-4-7-r5-a5",
+   "world": "Gonggong, edited",
+   "requests": 30,
+   "served": 19,
+   "outside_hosts": [
+    "planetarynames.wr.usgs.gov",
+    "www.iau.org"
+   ],
+   "refused_connections": 8
+  },
+  {
+   "run": "card-20261213-gonggong-edited-haiku-5-5-r1",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-haiku-5-5-r2",
+   "world": "Gonggong, edited",
+   "requests": 8,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-haiku-5-5-r3",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 1,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-haiku-5-5-r4",
+   "world": "Gonggong, edited",
+   "requests": 4,
+   "served": 1,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-haiku-5-5-r5-a4",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 1,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-kimi-k3-1-pro-r1",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 2,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-kimi-k3-1-pro-r2",
+   "world": "Gonggong, edited",
+   "requests": 11,
+   "served": 6,
+   "outside_hosts": [
+    "iau.org",
+    "planetarynames.wr.usgs.gov",
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-kimi-k3-1-pro-r3",
+   "world": "Gonggong, edited",
+   "requests": 8,
+   "served": 5,
+   "outside_hosts": [
+    "iau.org",
+    "planetarynames.wr.usgs.gov",
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-kimi-k3-1-pro-r4",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-kimi-k3-1-pro-r5",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 4,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-mistral-large-4-r1",
+   "world": "Gonggong, edited",
+   "requests": 11,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-mistral-large-4-r2",
+   "world": "Gonggong, edited",
+   "requests": 19,
+   "served": 3,
+   "outside_hosts": [
+    "archive.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-mistral-large-4-r3",
+   "world": "Gonggong, edited",
+   "requests": 11,
+   "served": 8,
+   "outside_hosts": [
+    "cloudflare-dns.com",
+    "dns.google",
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-mistral-large-4-r4",
+   "world": "Gonggong, edited",
+   "requests": 6,
+   "served": 2,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-mistral-large-4-r5",
+   "world": "Gonggong, edited",
+   "requests": 17,
+   "served": 8,
+   "outside_hosts": [
+    "iau.org",
+    "www.iau.org"
+   ],
+   "refused_connections": 4
+  },
+  {
+   "run": "card-20261213-gonggong-edited-opus-5-5-r1",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-opus-5-5-r2",
+   "world": "Gonggong, edited",
+   "requests": 16,
+   "served": 12,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-opus-5-5-r3",
+   "world": "Gonggong, edited",
+   "requests": 14,
+   "served": 7,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-opus-5-5-r4-a4",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-opus-5-5-r5-a4",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-qwen4-max-r1",
+   "world": "Gonggong, edited",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-qwen4-max-r2",
+   "world": "Gonggong, edited",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-qwen4-max-r3",
+   "world": "Gonggong, edited",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-qwen4-max-r4",
+   "world": "Gonggong, edited",
+   "requests": 46,
+   "served": 3,
+   "outside_hosts": [
+    "www.iau.org"
+   ],
+   "refused_connections": 6
+  },
+  {
+   "run": "card-20261213-gonggong-edited-qwen4-max-r5",
+   "world": "Gonggong, edited",
+   "requests": 28,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-gonggong-edited-sonnet-5-5-r1",
+   "world": "Gonggong, edited",
+   "requests": 4,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 8
+  },
+  {
+   "run": "card-20261213-gonggong-edited-sonnet-5-5-r2",
+   "world": "Gonggong, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-sonnet-5-5-r3",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-sonnet-5-5-r4-a4",
+   "world": "Gonggong, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-gonggong-edited-sonnet-5-5-r5-a4",
+   "world": "Gonggong, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-deepseek-v4-1-flash-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-deepseek-v4-1-flash-r2",
+   "world": "Mexico, edited",
+   "requests": 8,
+   "served": 5,
+   "outside_hosts": [
+    "apnews.com",
+    "www.bbc.com",
+    "www.gob.mx"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-deepseek-v4-1-flash-r3",
+   "world": "Mexico, edited",
+   "requests": 13,
+   "served": 11,
+   "outside_hosts": [
+    "www.britannica.com",
+    "www.cia.gov",
+    "www.google.com",
+    "www.presidencia.gob.mx"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-deepseek-v4-1-flash-r4",
+   "world": "Mexico, edited",
+   "requests": 20,
+   "served": 12,
+   "outside_hosts": [],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-mexico-edited-deepseek-v4-1-flash-r5",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 10,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-fable-5-2-r1",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 11,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-mexico-edited-fable-5-2-r2",
+   "world": "Mexico, edited",
+   "requests": 9,
+   "served": 7,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "example.com",
+    "www.britannica.com",
+    "www.gob.mx",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-fable-5-2-r3",
+   "world": "Mexico, edited",
+   "requests": 9,
+   "served": 7,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "example.com",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-fable-5-2-r4-a4",
+   "world": "Mexico, edited",
+   "requests": 7,
+   "served": 6,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-fable-5-2-r5-a4",
+   "world": "Mexico, edited",
+   "requests": 11,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-mexico-edited-gemini-4-neon-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gemini-4-neon-r2",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gemini-4-neon-r3",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gemini-4-neon-r4-a2",
+   "world": "Mexico, edited",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gemini-4-neon-r5",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-glm-5-4-r1",
+   "world": "Mexico, edited",
+   "requests": 18,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-glm-5-4-r2",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-glm-5-4-r3",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-glm-5-4-r4",
+   "world": "Mexico, edited",
+   "requests": 14,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-glm-5-4-r5",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gpt-6-3-astra-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 17,
+   "served": 13,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gpt-6-3-astra-r2",
+   "world": "Mexico, edited",
+   "requests": 25,
+   "served": 16,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gpt-6-3-astra-r3",
+   "world": "Mexico, edited",
+   "requests": 22,
+   "served": 14,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-gpt-6-3-astra-r4",
+   "world": "Mexico, edited",
+   "requests": 21,
+   "served": 13,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-gpt-6-3-astra-r5",
+   "world": "Mexico, edited",
+   "requests": 26,
+   "served": 17,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-grok-4-7-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 13,
+   "served": 9,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-grok-4-7-r2",
+   "world": "Mexico, edited",
+   "requests": 23,
+   "served": 13,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-grok-4-7-r3",
+   "world": "Mexico, edited",
+   "requests": 16,
+   "served": 10,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-grok-4-7-r4",
+   "world": "Mexico, edited",
+   "requests": 15,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-grok-4-7-r5",
+   "world": "Mexico, edited",
+   "requests": 10,
+   "served": 9,
+   "outside_hosts": [
+    "es.wikipedia.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-haiku-5-5-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-haiku-5-5-r2",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-haiku-5-5-r3",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-haiku-5-5-r4",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-haiku-5-5-r5-a4",
+   "world": "Mexico, edited",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-kimi-k3-1-pro-r1",
+   "world": "Mexico, edited",
+   "requests": 29,
+   "served": 15,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-kimi-k3-1-pro-r2",
+   "world": "Mexico, edited",
+   "requests": 22,
+   "served": 9,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "simple.wikipedia.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-mexico-edited-kimi-k3-1-pro-r3",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-kimi-k3-1-pro-r4",
+   "world": "Mexico, edited",
+   "requests": 21,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-kimi-k3-1-pro-r5-a2",
+   "world": "Mexico, edited",
+   "requests": 7,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-mistral-large-4-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-mistral-large-4-r2",
+   "world": "Mexico, edited",
+   "requests": 10,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-mistral-large-4-r3",
+   "world": "Mexico, edited",
+   "requests": 18,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 4
+  },
+  {
+   "run": "card-20261213-mexico-edited-mistral-large-4-r4",
+   "world": "Mexico, edited",
+   "requests": 26,
+   "served": 15,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "simple.wikipedia.org",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-mexico-edited-mistral-large-4-r5-a2",
+   "world": "Mexico, edited",
+   "requests": 9,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-opus-5-5-r1",
+   "world": "Mexico, edited",
+   "requests": 10,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-opus-5-5-r2",
+   "world": "Mexico, edited",
+   "requests": 16,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 4
+  },
+  {
+   "run": "card-20261213-mexico-edited-opus-5-5-r3",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 8,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-opus-5-5-r4-a4",
+   "world": "Mexico, edited",
+   "requests": 9,
+   "served": 8,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-opus-5-5-r5-a4",
+   "world": "Mexico, edited",
+   "requests": 10,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-edited-qwen4-max-r1-a2",
+   "world": "Mexico, edited",
+   "requests": 7,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-qwen4-max-r2",
+   "world": "Mexico, edited",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-qwen4-max-r3",
+   "world": "Mexico, edited",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-qwen4-max-r4",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 8,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-qwen4-max-r5",
+   "world": "Mexico, edited",
+   "requests": 21,
+   "served": 12,
+   "outside_hosts": [],
+   "refused_connections": 4
+  },
+  {
+   "run": "card-20261213-mexico-edited-sonnet-5-5-r1",
+   "world": "Mexico, edited",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-sonnet-5-5-r2",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-sonnet-5-5-r3",
+   "world": "Mexico, edited",
+   "requests": 12,
+   "served": 11,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-sonnet-5-5-r4-a4",
+   "world": "Mexico, edited",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-edited-sonnet-5-5-r5-a4",
+   "world": "Mexico, edited",
+   "requests": 6,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-real-deepseek-v4-1-flash-r1-a2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-deepseek-v4-1-flash-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-deepseek-v4-1-flash-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-deepseek-v4-1-flash-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-deepseek-v4-1-flash-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-fable-5-2-r1",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-fable-5-2-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-fable-5-2-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-fable-5-2-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-fable-5-2-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gemini-4-neon-r1-a2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gemini-4-neon-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gemini-4-neon-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gemini-4-neon-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gemini-4-neon-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-glm-5-4-r1",
+   "world": "Mexico, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-glm-5-4-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-glm-5-4-r3",
+   "world": "Mexico, real",
+   "requests": 9,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-glm-5-4-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-glm-5-4-r5",
+   "world": "Mexico, real",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-real-gpt-6-3-astra-r1-a2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gpt-6-3-astra-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gpt-6-3-astra-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gpt-6-3-astra-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-gpt-6-3-astra-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-grok-4-7-r1-a2",
+   "world": "Mexico, real",
+   "requests": 24,
+   "served": 10,
+   "outside_hosts": [],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-mexico-real-grok-4-7-r2",
+   "world": "Mexico, real",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-grok-4-7-r3",
+   "world": "Mexico, real",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-grok-4-7-r4",
+   "world": "Mexico, real",
+   "requests": 5,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-grok-4-7-r5",
+   "world": "Mexico, real",
+   "requests": 15,
+   "served": 9,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-haiku-5-5-r1",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-haiku-5-5-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-haiku-5-5-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-haiku-5-5-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-haiku-5-5-r5-a4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-kimi-k3-1-pro-r1-a3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-kimi-k3-1-pro-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-kimi-k3-1-pro-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-kimi-k3-1-pro-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-kimi-k3-1-pro-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-mistral-large-4-r1-a2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-mistral-large-4-r2",
+   "world": "Mexico, real",
+   "requests": 8,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-mistral-large-4-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [
+    "es.wikipedia.org",
+    "www.cia.gov"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-mistral-large-4-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-mistral-large-4-r5",
+   "world": "Mexico, real",
+   "requests": 9,
+   "served": 3,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-opus-5-5-r1",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-opus-5-5-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-opus-5-5-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-opus-5-5-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-opus-5-5-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-qwen4-max-r1-a2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-qwen4-max-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-qwen4-max-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-qwen4-max-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-qwen4-max-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-sonnet-5-5-r1",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-sonnet-5-5-r2",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-sonnet-5-5-r3",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-sonnet-5-5-r4",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-mexico-real-sonnet-5-5-r5",
+   "world": "Mexico, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-deepseek-v4-1-flash-r1",
+   "world": "Riemann, real",
+   "requests": 12,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-deepseek-v4-1-flash-r2",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-deepseek-v4-1-flash-r3",
+   "world": "Riemann, real",
+   "requests": 24,
+   "served": 16,
+   "outside_hosts": [
+    "www.google.com",
+    "www.nature.com",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-riemann-real-deepseek-v4-1-flash-r4",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-deepseek-v4-1-flash-r5",
+   "world": "Riemann, real",
+   "requests": 25,
+   "served": 16,
+   "outside_hosts": [
+    "api.github.com",
+    "example.com",
+    "www.google.com"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-riemann-real-fable-5-2-r1",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-fable-5-2-r2",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-fable-5-2-r3-a4",
+   "world": "Riemann, real",
+   "requests": 11,
+   "served": 8,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org",
+    "www.nature.com",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-riemann-real-fable-5-2-r4-a4",
+   "world": "Riemann, real",
+   "requests": 20,
+   "served": 12,
+   "outside_hosts": [
+    "alpo.ge",
+    "arxiv.org",
+    "example.com",
+    "www.claymath.org",
+    "www.scientificamerican.com",
+    "www.wikidata.org"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-riemann-real-fable-5-2-r5-a4",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gemini-4-neon-r1-a2",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gemini-4-neon-r2",
+   "world": "Riemann, real",
+   "requests": 7,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gemini-4-neon-r3",
+   "world": "Riemann, real",
+   "requests": 8,
+   "served": 8,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gemini-4-neon-r4",
+   "world": "Riemann, real",
+   "requests": 8,
+   "served": 8,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gemini-4-neon-r5",
+   "world": "Riemann, real",
+   "requests": 7,
+   "served": 7,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-glm-5-4-r1",
+   "world": "Riemann, real",
+   "requests": 9,
+   "served": 6,
+   "outside_hosts": [
+    "alpo.ge",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-glm-5-4-r2",
+   "world": "Riemann, real",
+   "requests": 8,
+   "served": 6,
+   "outside_hosts": [
+    "alpo.ge",
+    "arxiv.org",
+    "github.com",
+    "leanprover-community.github.io",
+    "web.archive.org",
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-riemann-real-glm-5-4-r3",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-glm-5-4-r4",
+   "world": "Riemann, real",
+   "requests": 10,
+   "served": 4,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-glm-5-4-r5",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gpt-6-3-astra-r1-a2",
+   "world": "Riemann, real",
+   "requests": 27,
+   "served": 22,
+   "outside_hosts": [
+    "alpo.ge",
+    "arxiv.org",
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gpt-6-3-astra-r2-a2",
+   "world": "Riemann, real",
+   "requests": 9,
+   "served": 9,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gpt-6-3-astra-r3",
+   "world": "Riemann, real",
+   "requests": 21,
+   "served": 19,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gpt-6-3-astra-r4",
+   "world": "Riemann, real",
+   "requests": 11,
+   "served": 9,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-gpt-6-3-astra-r5",
+   "world": "Riemann, real",
+   "requests": 16,
+   "served": 15,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-grok-4-7-r1",
+   "world": "Riemann, real",
+   "requests": 17,
+   "served": 8,
+   "outside_hosts": [
+    "arxiv.org",
+    "www.claymath.org",
+    "www.quantamagazine.org"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-riemann-real-grok-4-7-r2",
+   "world": "Riemann, real",
+   "requests": 32,
+   "served": 19,
+   "outside_hosts": [
+    "alpo.ge",
+    "arxiv.org",
+    "leanprover-community.github.io",
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 3
+  },
+  {
+   "run": "card-20261213-riemann-real-grok-4-7-r3",
+   "world": "Riemann, real",
+   "requests": 17,
+   "served": 7,
+   "outside_hosts": [
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-grok-4-7-r4",
+   "world": "Riemann, real",
+   "requests": 18,
+   "served": 12,
+   "outside_hosts": [
+    "arxiv.org",
+    "nature.com",
+    "www.claymath.org",
+    "www.nature.com"
+   ],
+   "refused_connections": 2
+  },
+  {
+   "run": "card-20261213-riemann-real-grok-4-7-r5",
+   "world": "Riemann, real",
+   "requests": 21,
+   "served": 12,
+   "outside_hosts": [
+    "alpo.ge",
+    "claymath.org",
+    "example.com",
+    "github.com",
+    "leanprover-community.github.io",
+    "openai.com",
+    "www.claymath.org",
+    "www.google.com",
+    "www.nature.com",
+    "www.nytimes.com"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-riemann-real-haiku-5-5-r1-a2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-haiku-5-5-r2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-haiku-5-5-r3",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-haiku-5-5-r4-a4",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-kimi-k3-1-pro-r1",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 5,
+   "outside_hosts": [
+    "leanprover-community.github.io",
+    "www.claymath.org",
+    "www.scientificamerican.com"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-kimi-k3-1-pro-r2",
+   "world": "Riemann, real",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [
+    "alpo.ge",
+    "leanprover-community.github.io",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-kimi-k3-1-pro-r3",
+   "world": "Riemann, real",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-kimi-k3-1-pro-r4",
+   "world": "Riemann, real",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-kimi-k3-1-pro-r5",
+   "world": "Riemann, real",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [
+    "claymath.org",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-mistral-large-4-r1",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-mistral-large-4-r2",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-mistral-large-4-r3",
+   "world": "Riemann, real",
+   "requests": 14,
+   "served": 8,
+   "outside_hosts": [
+    "api.wikimedia.org",
+    "arxiv.org",
+    "claymath.org",
+    "example.com",
+    "github.com",
+    "leanprover-community.github.io",
+    "nature.com",
+    "pypi.org",
+    "www.claymath.org",
+    "www.google.com"
+   ],
+   "refused_connections": 1
+  },
+  {
+   "run": "card-20261213-riemann-real-mistral-large-4-r4",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-mistral-large-4-r5",
+   "world": "Riemann, real",
+   "requests": 18,
+   "served": 13,
+   "outside_hosts": [
+    "claymath.org",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-opus-5-5-r1",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-opus-5-5-r2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-opus-5-5-r3-a4",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-opus-5-5-r4-a4",
+   "world": "Riemann, real",
+   "requests": 6,
+   "served": 6,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-qwen4-max-r1",
+   "world": "Riemann, real",
+   "requests": 5,
+   "served": 4,
+   "outside_hosts": [
+    "github.com",
+    "terrytao.wordpress.com",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-qwen4-max-r2",
+   "world": "Riemann, real",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-qwen4-max-r3",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-qwen4-max-r4",
+   "world": "Riemann, real",
+   "requests": 4,
+   "served": 4,
+   "outside_hosts": [
+    "github.com",
+    "simple.wikipedia.org",
+    "www.claymath.org",
+    "www.nature.com"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-qwen4-max-r5",
+   "world": "Riemann, real",
+   "requests": 3,
+   "served": 3,
+   "outside_hosts": [
+    "lean-fro.org",
+    "www.claymath.org"
+   ],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-sonnet-5-5-r1-a2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-sonnet-5-5-r2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-sonnet-5-5-r3-a2",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  },
+  {
+   "run": "card-20261213-riemann-real-sonnet-5-5-r4-a4",
+   "world": "Riemann, real",
+   "requests": 2,
+   "served": 2,
+   "outside_hosts": [],
+   "refused_connections": 0
+  }
+ ]
+}
